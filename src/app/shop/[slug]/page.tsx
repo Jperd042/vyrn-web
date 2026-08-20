@@ -68,6 +68,24 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 ))}
               </ul>
             </section>
+
+            <section className="border border-white/10 bg-smoke p-5 sm:p-6">
+              <h2 className="text-sm font-black uppercase text-bone">Order notes</h2>
+              <ul className="mt-4 grid gap-3 text-sm leading-6 text-ash">
+                <li className="flex gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-steel" aria-hidden="true" />
+                  <span>Checkout is prepared for integration and is not collecting payment in this preview.</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-steel" aria-hidden="true" />
+                  <span>Shipping windows and courier options will be confirmed when live orders open.</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-steel" aria-hidden="true" />
+                  <span>For sizing or order questions before launch, contact VYRN through the contact page.</span>
+                </li>
+              </ul>
+            </section>
           </div>
         </div>
       </div>

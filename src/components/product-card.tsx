@@ -4,6 +4,7 @@ import { formatPrice, type Product } from "@/lib/products";
 
 type ProductCardProps = {
   product: Product;
+  priority?: boolean;
 };
 
 const statusLabels: Record<Product["status"], string> = {
@@ -12,7 +13,7 @@ const statusLabels: Record<Product["status"], string> = {
   "sold-out": "Sold out"
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, priority = false }: ProductCardProps) {
   const primaryImage = product.images[0];
 
   return (
@@ -28,6 +29,7 @@ export function ProductCard({ product }: ProductCardProps) {
               src={primaryImage.src}
               alt={primaryImage.alt}
               fill
+              priority={priority}
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition duration-500 group-hover:scale-105"
             />

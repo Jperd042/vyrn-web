@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { NewsletterForm } from "@/components/newsletter-form";
 import { ProductCard } from "@/components/product-card";
 import { featuredProducts } from "@/lib/products";
 
@@ -92,6 +93,27 @@ export default function HomePage() {
                 className="object-cover"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-smoke py-16 sm:py-20">
+        <div className="vyrn-container grid gap-8 border border-white/10 p-5 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div>
+            <p className="text-xs font-black uppercase text-steel">Drop list</p>
+            <h2 className="mt-3 text-3xl font-black uppercase text-bone sm:text-5xl">Catch the next signal.</h2>
+            <p className="mt-5 max-w-xl text-sm leading-6 text-ash">
+              Join for launch timing, sizing notes, and order updates, or contact VYRN directly when you need a fit check.
+            </p>
+            <Link href="/contact" className="focus-ring mt-6 inline-flex min-h-12 items-center justify-center border border-white/20 px-6 text-sm font-black uppercase text-bone transition hover:border-steel">
+              Contact VYRN
+            </Link>
+          </div>
+
+          <div className="border border-white/10 bg-ink p-5 sm:p-6">
+            <h2 className="text-sm font-black uppercase text-bone">Newsletter</h2>
+            <p className="mt-3 mb-5 text-sm leading-6 text-ash">No fake checkout, no spam. Just drop timing and release notes.</p>
+            <NewsletterForm />
           </div>
         </div>
       </section>

@@ -40,12 +40,13 @@ export default function LookbookPage() {
         </div>
 
         <div className="mt-10 grid auto-rows-[18rem] gap-4 md:grid-cols-3 md:auto-rows-[20rem]">
-          {lookbookImages.map((image) => (
+          {lookbookImages.map((image, index) => (
             <figure key={image.src} className={`group relative overflow-hidden border border-white/10 bg-smoke ${image.className}`}>
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
+                priority={index === 0}
                 sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 className="object-cover transition duration-500 group-hover:scale-105"
               />
