@@ -13,6 +13,7 @@ export function SizeGuideTable({ guide }: SizeGuideTableProps) {
       </div>
       <div className="overflow-x-auto border border-white/10">
         <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
+          <caption className="sr-only">{guide.title}</caption>
           <thead className="bg-smoke text-bone">
             <tr>
               {guide.columns.map((column) => (
@@ -25,11 +26,17 @@ export function SizeGuideTable({ guide }: SizeGuideTableProps) {
           <tbody>
             {guide.rows.map((row) => (
               <tr key={row.join("-")} className="border-b border-white/10 last:border-b-0">
-                {row.map((cell, index) => (
-                  <td key={`${row.join("-")}-${index}`} className="px-4 py-3 text-ash">
-                    {cell}
-                  </td>
-                ))}
+                {row.map((cell, index) =>
+                  index === 0 ? (
+                    <th key={`${row.join("-")}-${index}`} scope="row" className="px-4 py-3 font-bold text-bone">
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={`${row.join("-")}-${index}`} className="px-4 py-3 text-ash">
+                      {cell}
+                    </td>
+                  )
+                )}
               </tr>
             ))}
           </tbody>

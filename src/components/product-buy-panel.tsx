@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatPrice, type Product } from "@/lib/products";
 
 type ProductBuyPanelProps = {
@@ -11,6 +11,12 @@ export function ProductBuyPanel({ product }: ProductBuyPanelProps) {
   const [size, setSize] = useState(product.sizes[0] ?? "OS");
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    setSize(product.sizes[0] ?? "OS");
+    setQuantity(1);
+    setMessage("");
+  }, [product.id, product.sizes]);
 
   function decreaseQuantity() {
     setQuantity((current) => Math.max(1, current - 1));
