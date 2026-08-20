@@ -1,0 +1,46 @@
+import { expect, test } from "@playwright/test";
+
+const routes = [
+  { path: "/", heading: "VYRN" },
+  { path: "/shop", heading: "Shop the drop" },
+  { path: "/lookbook", heading: "Lookbook" },
+  { path: "/brand", heading: "Vision. Youth. Rebellion. New." },
+  { path: "/size-guide", heading: "Size Guide" },
+  { path: "/contact", heading: "Contact VYRN" }
+];
+
+test.describe("VYRN core routes", () => {
+  for (const route of routes) {
+    test(`${route.path} renders its primary heading`, async ({ page }) => {
+      await page.goto(route.path);
+      await expect(page.getByRole("heading", { name: route.heading, level: 1 })).toBeVisible();
+    });
+  }
+});
+
+test("shop links to a product detail page with cart-ready controls", async ({ page }) => {
+  await page.goto("/shop");
+  await page.getByRole("link", { name: /Origin Mark Tee/i }).first().click();
+  await expect(page.getByRole("heading", { name: /Origin Mark Tee/i, level: 1 })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Select size M" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Increase quantity" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Prepare checkout/i })).toBeVisible();
+});
+
+test("newsletter validates email before confirmation", async ({ page }) => {
+  await page.goto("/contact");
+  await page.getByRole("textbox", { name: "Email address" }).fill("not-an-email");
+  await page.getByRole("button", { name: "Join newsletter" }).click();
+  await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+  await page.getByRole("textbox", { name: "Email address" }).fill("drop@vyrn.local");
+  await page.getByRole("button", { name: "Join newsletter" }).click();
+  await expect(page.getByText("You're on the list.")).toBeVisible();
+});
+
+test("mobile menu exposes navigation links", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await expect(page.getByRole("link", { name: "Shop" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Size Guide" })).toBeVisible();
+});
