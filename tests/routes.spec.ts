@@ -20,7 +20,8 @@ test.describe("VYRN core routes", () => {
 
 test("shop links to a product detail page with cart-ready controls", async ({ page }) => {
   await page.goto("/shop");
-  await page.getByRole("link", { name: /Origin Mark Tee/i }).first().click();
+  const main = page.getByRole("main");
+  await main.getByRole("link", { name: /Origin Mark Tee/i }).click();
   await expect(page).toHaveURL("/shop/origin-mark-tee");
   await expect(page.getByRole("heading", { name: /Origin Mark Tee/i, level: 1 })).toBeVisible();
   await page.getByRole("button", { name: "Select size M" }).click();
@@ -49,6 +50,16 @@ test("mobile menu exposes navigation links", async ({ page }, testInfo) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Open navigation" }).click();
   const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
-  await expect(mobileNav.getByRole("link", { name: "Shop" })).toBeVisible();
-  await expect(mobileNav.getByRole("link", { name: "Size Guide" })).toBeVisible();
+  const expectedMobileLinks = [
+    { name: "Home", href: "/" },
+    { name: "Brand", href: "/brand" },
+    { name: "Shop", href: "/shop" },
+    { name: "Lookbook", href: "/lookbook" },
+    { name: "Size Guide", href: "/size-guide" },
+    { name: "Contact", href: "/contact" }
+  ];
+
+  for (const link of expectedMobileLinks) {
+    await expect(mobileNav.getByRole("link", { name: link.name })).toHaveAttribute("href", link.href);
+  }
 });
