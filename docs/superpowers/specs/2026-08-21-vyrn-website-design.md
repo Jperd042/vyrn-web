@@ -149,4 +149,3 @@ Deferred:
 - The checkout behavior is explicit: frontend-ready, no live payments in v1.
 - The requested target folder is clear: `D:\VYRN Clothing\VYRN_Web`.
 - The design distinguishes user instructions from attached/inspiration image content.
-
