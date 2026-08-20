@@ -50,6 +50,8 @@ test("mobile menu exposes navigation links", async ({ page }, testInfo) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Open navigation" }).click();
   const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(mobileNav).toBeVisible();
+  await expect(page.getByRole("button", { name: "Close navigation" })).toBeVisible();
   const expectedMobileLinks = [
     { name: "Home", href: "/" },
     { name: "Brand", href: "/brand" },
@@ -60,6 +62,8 @@ test("mobile menu exposes navigation links", async ({ page }, testInfo) => {
   ];
 
   for (const link of expectedMobileLinks) {
-    await expect(mobileNav.getByRole("link", { name: link.name })).toHaveAttribute("href", link.href);
+    const navLink = mobileNav.getByRole("link", { name: link.name });
+    await expect(navLink).toBeVisible();
+    await expect(navLink).toHaveAttribute("href", link.href);
   }
 });
