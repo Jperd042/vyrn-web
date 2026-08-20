@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #050505;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050505;
+  color: #f4f1ea;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #9fb7c5;
+  color: #050505;
+}
+
+img {
+  max-width: 100%;
+}
+
+.focus-ring {
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-steel;
+}
+
+.vyrn-container {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.metal-text {
+  background: linear-gradient(120deg, #ffffff 0%, #9fb7c5 42%, #f4f1ea 60%, #74777b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
