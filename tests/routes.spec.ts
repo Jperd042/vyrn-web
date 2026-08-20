@@ -21,10 +21,14 @@ test.describe("VYRN core routes", () => {
 test("shop links to a product detail page with cart-ready controls", async ({ page }) => {
   await page.goto("/shop");
   await page.getByRole("link", { name: /Origin Mark Tee/i }).first().click();
+  await expect(page).toHaveURL("/shop/origin-mark-tee");
   await expect(page.getByRole("heading", { name: /Origin Mark Tee/i, level: 1 })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Select size M" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Increase quantity" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Prepare checkout/i })).toBeVisible();
+  await page.getByRole("button", { name: "Select size M" }).click();
+  await expect(page.getByRole("button", { name: "Select size M" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Increase quantity" }).click();
+  await expect(page.getByText("2", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /Prepare checkout/i }).click();
+  await expect(page.getByText("Origin Mark Tee in M is ready for checkout integration.")).toBeVisible();
 });
 
 test("newsletter validates email before confirmation", async ({ page }) => {
@@ -38,7 +42,10 @@ test("newsletter validates email before confirmation", async ({ page }) => {
 });
 
 test("mobile menu exposes navigation links", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  test.skip(
+    ({ browserName }, testInfo) => testInfo.project.name !== "mobile-chrome",
+    "Mobile nav is covered by the Pixel 7 project."
+  );
   await page.goto("/");
   await page.getByRole("button", { name: "Open navigation" }).click();
   await expect(page.getByRole("link", { name: "Shop" })).toBeVisible();
