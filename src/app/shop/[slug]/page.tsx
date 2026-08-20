@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ProductBuyPanel } from "@/components/product-buy-panel";
+import { VyrnImageFallback } from "@/components/vyrn-image-fallback";
 import { getProductBySlug, products } from "@/lib/products";
 
 type ProductPageProps = {
@@ -27,23 +28,29 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <section className="bg-ink py-12 sm:py-16">
       <div className="vyrn-container grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(22rem,0.9fr)]">
         <div className="grid gap-4">
-          {product.images.map((image, index) => (
-            <div
-              key={image.src}
-              className={`relative overflow-hidden border border-white/10 bg-smoke ${
-                index === 0 ? "aspect-[4/5]" : "aspect-[5/4]"
-              }`}
-            >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                priority={index === 0}
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="object-cover"
-              />
+          {product.images.length > 0 ? (
+            product.images.map((image, index) => (
+              <div
+                key={image.src}
+                className={`relative overflow-hidden border border-white/10 bg-smoke ${
+                  index === 0 ? "aspect-[4/5]" : "aspect-[5/4]"
+                }`}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  priority={index === 0}
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ))
+          ) : (
+            <div className="aspect-[4/5] overflow-hidden border border-white/10 bg-smoke">
+              <VyrnImageFallback label={`${product.name} gallery coming soon`} />
             </div>
-          ))}
+          )}
         </div>
 
         <div className="lg:sticky lg:top-24 lg:self-start">

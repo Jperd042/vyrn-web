@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Camera, Mail } from "lucide-react";
 import { navLinks } from "@/lib/navigation";
 import { NewsletterForm } from "@/components/newsletter-form";
 
@@ -13,6 +14,22 @@ export function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-6 text-ash">
             Vision Youth Rebellion New. Clothing for those building their next signal in black, bone, and steel.
           </p>
+          <div className="mt-6 grid gap-3 text-sm">
+            <a
+              href="mailto:hello@vyrn.local"
+              className="focus-ring inline-flex w-fit items-center gap-2 font-bold text-ash transition hover:text-bone"
+            >
+              <Mail aria-hidden="true" size={16} strokeWidth={1.8} />
+              hello@vyrn.local
+            </a>
+            <a
+              href="https://www.instagram.com/vyrn"
+              className="focus-ring inline-flex w-fit items-center gap-2 font-bold text-ash transition hover:text-bone"
+            >
+              <Camera aria-hidden="true" size={16} strokeWidth={1.8} />
+              @vyrn
+            </a>
+          </div>
           <p className="mt-6 text-xs uppercase text-ash">All rights reserved. Policies coming soon.</p>
         </section>
 

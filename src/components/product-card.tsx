@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, type Product } from "@/lib/products";
+import { VyrnImageFallback } from "@/components/vyrn-image-fallback";
 
 type ProductCardProps = {
   product: Product;
@@ -33,7 +34,9 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition duration-500 group-hover:scale-105"
             />
-          ) : null}
+          ) : (
+            <VyrnImageFallback label={`${product.name} image coming soon`} />
+          )}
           <span className="absolute left-3 top-3 border border-white/15 bg-ink/85 px-3 py-1 text-[0.65rem] font-black uppercase text-bone">
             {statusLabels[product.status]}
           </span>
