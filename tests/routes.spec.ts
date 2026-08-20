@@ -34,19 +34,21 @@ test("shop links to a product detail page with cart-ready controls", async ({ pa
 
 test("newsletter validates email before confirmation", async ({ page }) => {
   await page.goto("/contact");
-  await page.getByRole("textbox", { name: "Email address" }).fill("not-an-email");
-  await page.getByRole("button", { name: "Join newsletter" }).click();
-  await expect(page.getByText("Enter a valid email address.")).toBeVisible();
-  await page.getByRole("textbox", { name: "Email address" }).fill("drop@vyrn.local");
-  await page.getByRole("button", { name: "Join newsletter" }).click();
-  await expect(page.getByText("You're on the list.")).toBeVisible();
-  await expect(page.getByText("Enter a valid email address.")).toBeHidden();
+  const main = page.getByRole("main");
+  await main.getByRole("textbox", { name: "Email address" }).fill("not-an-email");
+  await main.getByRole("button", { name: "Join newsletter" }).click();
+  await expect(main.getByText("Enter a valid email address.")).toBeVisible();
+  await main.getByRole("textbox", { name: "Email address" }).fill("drop@vyrn.local");
+  await main.getByRole("button", { name: "Join newsletter" }).click();
+  await expect(main.getByText("You're on the list.")).toBeVisible();
+  await expect(main.getByText("Enter a valid email address.")).toBeHidden();
 });
 
 test("mobile menu exposes navigation links", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile-chrome", "Mobile nav is covered by the Pixel 7 project.");
   await page.goto("/");
   await page.getByRole("button", { name: "Open navigation" }).click();
-  await expect(page.getByRole("link", { name: "Shop" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Size Guide" })).toBeVisible();
+  const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(mobileNav.getByRole("link", { name: "Shop" })).toBeVisible();
+  await expect(mobileNav.getByRole("link", { name: "Size Guide" })).toBeVisible();
 });
